@@ -1,174 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-     <meta charset="UTF-8" />
-     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-     <title>Happy Birthday Mom</title>
-     <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Ammii</title>
 
-     <!-- Tailwind CSS CDN -->
-     <script src="https://cdn.tailwindcss.com"></script>
-
-     <script>
-          tailwind.config = {
-               theme: {
-                    extend: {
-                         fontFamily: {
-                              lovely: ['Georgia', 'serif'],
-                         },
-                         animation: {
-                              float: 'float 5s ease-in-out infinite',
-                              glow: 'glow 2.5s ease-in-out infinite alternate',
-                              fadeUp: 'fadeUp 1.4s ease-out forwards',
-                              spinSlow: 'spin 18s linear infinite',
-                         },
-                         keyframes: {
-                              float: {
-                                   '0%, 100%': { transform: 'translateY(0)' },
-                                   '50%': { transform: 'translateY(-18px)' },
-                              },
-                              glow: {
-                                   '0%': { textShadow: '0 0 10px #fff, 0 0 20px #ff7eb3' },
-                                   '100%': { textShadow: '0 0 20px #fff, 0 0 40px #ffd1dc' },
-                              },
-                              fadeUp: {
-                                   '0%': { opacity: '0', transform: 'translateY(35px)' },
-                                   '100%': { opacity: '1', transform: 'translateY(0)' },
-                              },
-                         },
-                    },
-               },
-          };
-     </script>
-
-
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="min-h-screen bg-gradient-to-br from-pink-300 via-purple-300 to-indigo-400 text-white font-lovely">
-     <!-- Background music: place your song here -->
-     <!-- Example path: resources/mom-birthday-music.mp3 -->
-     <audio id="birthdayMusic" src="resources/hpsong.m4a" loop preload="auto"></audio>
 
-     <main class="relative z-10">
-          <!-- Hero Section -->
-          <section class="min-h-screen flex items-center justify-center px-5 py-12 text-center">
-               <div class="max-w-5xl mx-auto animate-fadeUp">
-                    <div class="mx-auto mb-8 h-36 w-36 rounded-full photo-frame p-2 shadow-2xl animate-float">
-                         <!-- Replace this image with your mom photo -->
-                         <img src="resources/IMG-5.jpg" alt="Mom Photo"
-                              class="h-full w-full rounded-full object-cover border-4 border-white"
-                              onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=500&auto=format&fit=crop';" />
-                    </div>
+  <audio id="birthdayMusic" src="resources/hpsong.m4a" loop preload="auto"></audio>
 
-                    <p class="mb-4 text-xl md:text-2xl tracking-widest uppercase text-white/90">
-                         Today is a magical day
-                    </p>
+  <button onclick="toggleMusic(this)"
+  class="fixed bottom-5 left-5 z-50 rounded-full bg-yellow-400 text-black px-5 py-3 font-bold shadow-xl hover:scale-105 transition">
+  🔊 If you can’t hear music, click this
+</button>
 
-                    <h1 class="text-5xl md:text-8xl font-black animate-glow leading-tight">
-                         Happy Birthday Ammii
-                    </h1>
+  <main class="relative z-10">
 
-                    <p class="mt-8 text-xl md:text-3xl max-w-3xl mx-auto leading-relaxed text-white/95">
-                         You are my first love, my safest place, my biggest blessing, and the light that makes every day
-                         beautiful.
-                    </p>
+    <section class="min-h-screen flex items-center justify-center px-5 py-12 text-center">
+      <div class="max-w-5xl mx-auto animate-fadeUp">
 
-                    <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-                         <button onclick="showMessage()"
-                              class="rounded-full bg-white px-8 py-4 text-pink-600 font-bold shadow-xl hover:scale-105 transition">
-                              Read My Message 💖
-                         </button>
-                         <button onclick="createMagicBurst()"
-                              class="rounded-full bg-pink-500/80 px-8 py-4 text-white font-bold shadow-xl hover:scale-105 transition">
-                              Make Magic ✨
-                         </button>
-                    </div>
-               </div>
-          </section>
+        <div class="mx-auto mb-8 h-36 w-36 rounded-full photo-frame p-2 shadow-2xl animate-float">
+          <img src="resources/IMG-5.jpg" alt="Mom Photo"
+            class="h-full w-full rounded-full object-cover border-4 border-white">
+        </div>
 
-          <!-- Message Section -->
-          <section id="message" class="message-hidden px-5 py-20">
-               <div id="messageCard" class="max-w-4xl mx-auto glass rounded-[2rem] p-8 md:p-12 shadow-2xl">
-                    <h2 class="text-4xl md:text-6xl font-bold text-center mb-8">
-                         Dear Mom,
-                    </h2>
+        <p class="mb-4 text-xl md:text-2xl tracking-widest uppercase text-white/90">
+          Today is a magical day
+        </p>
 
-                    <p class="text-lg md:text-2xl leading-loose text-white/95 text-center">
-                         On your birthday, I want to say thank you for every sacrifice, every prayer, every smile, and
-                         every moment you gave to make my life better. Your love is the most beautiful gift I have ever
-                         received. May your life be filled with happiness, health, peace, and endless blessings.
-                    </p>
+        <h1 class="text-5xl md:text-8xl font-black animate-glow leading-tight">
+          Happy Birthday Ammii
+        </h1>
 
-                    <p class="mt-8 text-2xl md:text-4xl text-center font-bold animate-glow">
-                         I love you forever, Mom 💕
-                    </p>
-               </div>
-          </section>
+        <p class="mt-8 text-xl md:text-3xl max-w-3xl mx-auto leading-relaxed text-white/95">
+          You are my first love, my safest place, my biggest blessing, and the light that makes every day beautiful.
+        </p>
 
-          <!-- Cards Section -->
-          <section class="px-5 py-16">
-               <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
-                    <div class="glass rounded-3xl p-8 shadow-2xl hover:scale-105 transition">
-                         <div class="text-5xl mb-4">🌹</div>
-                         <h3 class="text-3xl font-bold mb-3">Your Love</h3>
-                         <p class="text-white/90 text-lg">Your love is the flower that never fades in my heart.</p>
-                    </div>
+        <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+          <button onclick="showMessage()"
+            class="rounded-full bg-white px-8 py-4 text-pink-600 font-bold shadow-xl hover:scale-105 transition">
+            Read My Message 💖
+          </button>
 
-                    <div class="glass rounded-3xl p-8 shadow-2xl hover:scale-105 transition">
-                         <div class="text-5xl mb-4">👑</div>
-                         <h3 class="text-3xl font-bold mb-3">My Queen</h3>
-                         <p class="text-white/90 text-lg">You are the queen of our home and the strength of my life.</p>
-                    </div>
+          <button onclick="createMagicBurst()"
+            class="rounded-full bg-pink-500/80 px-8 py-4 text-white font-bold shadow-xl hover:scale-105 transition">
+            Make Magic ✨
+          </button>
+        </div>
 
-                    <div class="glass rounded-3xl p-8 shadow-2xl hover:scale-105 transition">
-                         <div class="text-5xl mb-4">✨</div>
-                         <h3 class="text-3xl font-bold mb-3">Blessings</h3>
-                         <p class="text-white/90 text-lg">May your birthday shine with magic, peace, and beautiful
-                              memories.</p>
-                    </div>
-               </div>
-          </section>
+      </div>
+    </section>
 
-          <!-- Gallery Section -->
-          <section class="px-5 py-20">
-               <div class="max-w-6xl mx-auto text-center">
-                    <h2 class="text-4xl md:text-6xl font-bold mb-10 animate-glow">Beautiful Memories</h2>
+    <section id="message" class="message-hidden px-5 py-20">
+      <div id="messageCard" class="max-w-4xl mx-auto glass rounded-[2rem] p-8 md:p-12 shadow-2xl">
+        <h2 class="text-4xl md:text-6xl font-bold text-center mb-8">
+          Dear Ammee,
+        </h2>
 
-                    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-                         <div class="memory-frame">
-                              <img src="resources/IMG-2.jpg" />
-                         </div>
+        <p class="text-lg md:text-2xl leading-loose text-white/95 text-center">
+          On your birthday, I want to say thank you for every sacrifice, every prayer, every smile, and every moment you gave to make my life better. Your love is the most beautiful gift I have ever received. May your life be filled with happiness, health, peace, and endless blessings.
+        </p>
 
-                         <div class="memory-frame">
-                              <img src="resources/IMG-3.jpg" />
-                         </div>
+        <p class="mt-8 text-2xl md:text-4xl text-center font-bold animate-glow">
+          I love you forever, Amme 💕
+        </p>
+      </div>
+    </section>
 
-                         <div class="memory-frame">
-                              <img src="resources/IMG-1.jpg" />
-                         </div>
-                    </div>
+    <section class="px-5 py-16">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
 
-                    <p class="mt-8 text-lg md:text-2xl text-white/90">
-                         Every memory with you is a treasure I keep in my heart.
-                    </p>
-               </div>
-          </section>
+        <div class="glass rounded-3xl p-8 shadow-2xl hover:scale-105 transition">
+          <div class="text-5xl mb-4">🌹</div>
+          <h3 class="text-3xl font-bold mb-3">Your Love</h3>
+          <p class="text-white/90 text-lg">Your love is the flower that never fades in my heart.</p>
+        </div>
 
-          <!-- Final Wish -->
-          <section class="min-h-[70vh] flex items-center justify-center px-5 py-20 text-center">
-               <div class="max-w-4xl mx-auto glass rounded-[2rem] p-10 md:p-14 shadow-2xl">
-                    <div class="text-7xl animate-spinSlow mb-8">🎂</div>
-                    <h2 class="text-4xl md:text-7xl font-black animate-glow">Wish You a Magical Birthday!</h2>
-                    <p class="mt-8 text-xl md:text-3xl leading-relaxed">
-                         May all your dreams come true, and may your smile always shine brighter than the stars.
-                    </p>
-                    <p class="mt-8 text-3xl md:text-5xl font-bold">With Love ❤️</p>
-               </div>
-          </section>
-     </main>
+        <div class="glass rounded-3xl p-8 shadow-2xl hover:scale-105 transition">
+          <div class="text-5xl mb-4">👑</div>
+          <h3 class="text-3xl font-bold mb-3">My Queen</h3>
+          <p class="text-white/90 text-lg">You are the queen of our home and the strength of my life.</p>
+        </div>
 
-     <script src="script.js"> </script>
+        <div class="glass rounded-3xl p-8 shadow-2xl hover:scale-105 transition">
+          <div class="text-5xl mb-4">✨</div>
+          <h3 class="text-3xl font-bold mb-3">Blessings</h3>
+          <p class="text-white/90 text-lg">May your birthday shine with magic, peace, and beautiful memories.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="px-5 py-20">
+      <div class="max-w-6xl mx-auto text-center">
+        <h2 class="text-4xl md:text-6xl font-bold mb-10 animate-glow">Beautiful Memories</h2>
+
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <div class="memory-frame">
+            <img src="resources/IMG-2.jpg" alt="Memory 1">
+          </div>
+
+          <div class="memory-frame">
+            <img src="resources/IMG-3.jpg" alt="Memory 2">
+          </div>
+
+          <div class="memory-frame">
+            <img src="resources/IMG-1.jpg" alt="Memory 3">
+          </div>
+        </div>
+
+        <p class="mt-8 text-lg md:text-2xl text-white/90">
+          Every memory with you is a treasure I keep in my heart.
+        </p>
+      </div>
+    </section>
+
+    <section class="min-h-[70vh] flex items-center justify-center px-5 py-20 text-center">
+      <div class="max-w-4xl mx-auto glass rounded-[2rem] p-10 md:p-14 shadow-2xl">
+        <div class="text-7xl animate-spinSlow mb-8">🎂</div>
+        <h2 class="text-4xl md:text-7xl font-black animate-glow">Wish You a Magical Birthday!</h2>
+        <p class="mt-8 text-xl md:text-3xl leading-relaxed">
+          May all your dreams come true, and may your smile always shine brighter than the stars.
+        </p>
+        <p class="mt-8 text-3xl md:text-5xl font-bold">With Love ❤️</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
 </body>
-
 </html>

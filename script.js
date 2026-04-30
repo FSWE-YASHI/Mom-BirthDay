@@ -127,25 +127,3 @@
       document.body.appendChild(flash);
       setTimeout(() => flash.remove(), 900);
     }
-
-    function stopMusic() {
-  const music = document.getElementById('birthdayMusic');
-  music.pause();
-  music.currentTime = 0;
-}
-
-function toggleMusic(btn) {
-  const music = document.getElementById('birthdayMusic');
-
-  if (music.paused) {
-    music.play();
-    btn.innerText = "⏹ Stop Music";
-    btn.classList.remove("bg-green-500");
-    btn.classList.add("bg-red-500");
-  } else {
-    music.pause();
-    btn.innerText = "▶ Play Music";
-    btn.classList.remove("bg-red-500");
-    btn.classList.add("bg-green-500");
-  }
-}
